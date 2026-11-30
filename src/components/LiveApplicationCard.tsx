@@ -32,6 +32,7 @@ interface LiveApplicationCardProps {
   languageCode?: string;
   onUpdateField?: (fieldKey: string, newValue: string) => void;
   onSetStep?: (step: number) => void;
+  onSubmitApplication?: () => void;
 }
 
 export const LiveApplicationCard: React.FC<LiveApplicationCardProps> = ({
@@ -41,7 +42,8 @@ export const LiveApplicationCard: React.FC<LiveApplicationCardProps> = ({
   t,
   languageCode = 'en',
   onUpdateField,
-  onSetStep
+  onSetStep,
+  onSubmitApplication
 }) => {
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [editValue, setEditValue] = useState<string>('');
@@ -105,6 +107,11 @@ export const LiveApplicationCard: React.FC<LiveApplicationCardProps> = ({
       isMandatory4Dig: true
     },
   ];
+
+  // Calculate filled count dynamically so Step counter reflects reality
+  const filledStepsCount = steps.filter(s => Boolean(s.value)).length;
+  const effectiveStepNumber = Math.max(currentStep + 1, filledStepsCount);
+  const allFieldsFilled = steps.every(s => Boolean(s.value));
 
   const handleStartEdit = (key: string, currentVal: string) => {
     setEditingKey(key);
@@ -187,7 +194,7 @@ export const LiveApplicationCard: React.FC<LiveApplicationCardProps> = ({
           </span>
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-[11px] font-extrabold text-emerald-800 shadow-xs">
             <Clock className="w-3.5 h-3.5 animate-spin text-emerald-600" />
-            <span>{t.interview.stepCounter(Math.min(currentStep + 1, 6), 6)}</span>
+            <span>{t.interview.stepCounter(Math.min(effectiveStepNumber, 6), 6)}</span>
           </div>
         </div>
       </div>
@@ -331,14 +338,31 @@ export const LiveApplicationCard: React.FC<LiveApplicationCardProps> = ({
         })}
       </div>
 
-      {/* Mandatory note banner at bottom */}
-      <div className="mt-4 p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between text-xs text-slate-600">
+      {/* Mandatory note banner & Direct Submit CTA if all fields are populated */}
+      <div className="mt-4 p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
           <span className="font-medium text-[11px]">
             Privacy Shield: Only the last 4 digits are gathered under DPDP 2023 principles.
           </span>
         </div>
+
+        {allFieldsFilled && onSubmitApplication && (
+          <button
+            onClick={onSubmitApplication}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#046A38] hover:bg-[#03542c] text-white font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-800/20 active:scale-95 transition-all cursor-pointer"
+          >
+            <CheckCircle2 className="w-4 h-4 text-white" />
+            <span>
+              {languageCode === 'kn' ? 'ಅರ್ಜಿಯನ್ನು ಸಲ್ಲಿಸಿ (Submit Form)' :
+               languageCode === 'hi' ? 'आवेदन जमा करें (Submit Form)' :
+               languageCode === 'te' ? 'దరఖాస్తును సమర్పించండి (Submit Form)' :
+               languageCode === 'ta' ? 'விண்ணப்பத்தை சமர்ப்பிக்கவும் (Submit Form)' :
+               languageCode === 'bn' ? 'আবেদন জমা দিন (Submit Form)' :
+               'Submit Application Form'}
+            </span>
+          </button>
+        )}
       </div>
     </div>
   );

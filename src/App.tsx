@@ -798,12 +798,28 @@ export function App() {
               t={t}
               languageCode={selectedLanguage.code}
               onUpdateField={(fieldKey: string, newValue: string) => {
-                setFormData(prev => ({
-                  ...prev,
-                  [fieldKey]: newValue
-                }));
+                setFormData(prev => {
+                  const updated = {
+                    ...prev,
+                    [fieldKey]: newValue
+                  };
+                  // If all fields are now filled, seamlessly advance to confirmation stage
+                  const isAadhaarFilled = fieldKey === 'aadhaarLast4' ? Boolean(newValue) : Boolean(prev.aadhaarLast4);
+                  const isBankFilled = fieldKey === 'bankAccountLast4' ? Boolean(newValue) : Boolean(prev.bankAccountLast4);
+                  const isNameFilled = fieldKey === 'fullName' ? Boolean(newValue) : Boolean(prev.fullName);
+                  const isPhoneFilled = fieldKey === 'phone' ? Boolean(newValue) : Boolean(prev.phone);
+                  const isLocFilled = fieldKey === 'location' ? Boolean(newValue) : Boolean(prev.location);
+                  const isOccFilled = fieldKey === 'occupation' ? Boolean(newValue) : Boolean(prev.occupation || prev.covStatus);
+
+                  if (isAadhaarFilled && isBankFilled && isNameFilled && isPhoneFilled && isLocFilled && isOccFilled) {
+                    setStage('CONFIRMATION');
+                    setInterviewStep(5);
+                  }
+                  return updated;
+                });
               }}
               onSetStep={(newStep: number) => setInterviewStep(newStep)}
+              onSubmitApplication={finalizeApplication}
             />
 
             {stage === 'CONFIRMATION' && (
