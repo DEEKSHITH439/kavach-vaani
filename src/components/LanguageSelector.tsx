@@ -28,9 +28,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   return (
     <div className="w-full flex flex-col items-center" role="region" aria-label="Language selection">
       {/* Pill Badge Header: Choose Voice Dialect / Select Language */}
-      <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#046A38] text-white text-xs font-bold tracking-wide shadow-sm mb-4">
-        <Languages className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>{t.languageSelectLabel || 'Choose Voice Dialect / Select Language'}</span>
+      <div className="flex items-center gap-2 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#046A38] text-white text-xs font-bold tracking-wide shadow-sm">
+          <Languages className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{t.languageSelectLabel || 'Choose Voice Dialect / Select Language'}</span>
+        </div>
+        <span className="text-[11px] text-slate-500 font-medium hidden sm:inline-block">
+          (Click any dialect to switch voice & text instantly)
+        </span>
       </div>
 
       {/* Language Cards Row */}

@@ -10,6 +10,7 @@ import { AudioRightsCard } from './components/AudioRightsCard';
 import { LiveApplicationCard } from './components/LiveApplicationCard';
 import { DownloadCenter } from './components/DownloadCenter';
 import { ApplicationTracker } from './components/ApplicationTracker';
+import { GuidedTour } from './components/GuidedTour';
 import { FormSubmissionData } from './lib/documentGenerator';
 import { 
   Shield, 
@@ -73,6 +74,7 @@ export function App() {
   const [showStatusModal, setShowStatusModal] = useState<boolean>(false);
   const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false);
+  const [showTourModal, setShowTourModal] = useState<boolean>(false);
   const [geminiKey, setGeminiKey] = useState<string>('');
   const [keySaved, setKeySaved] = useState<boolean>(false);
 
@@ -488,24 +490,30 @@ export function App() {
             <span>{selectedLanguage.code === 'kn' ? 'ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ' : selectedLanguage.code === 'hi' ? 'स्थिति जांचें' : selectedLanguage.code === 'te' ? 'స్థితిని ట్రాక్ చేయండి' : selectedLanguage.code === 'ta' ? 'நிலையை சரிபார்க்க' : selectedLanguage.code === 'bn' ? 'স্থিতি যাচাই করুন' : 'Track Status'}</span>
           </button>
 
-          {/* How It Works Button */}
+          {/* How It Works / Tour Button */}
           <button
-            onClick={() => setShowHelpModal(true)}
+            onClick={() => setShowTourModal(true)}
             className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+            title="Step-by-step Interactive Guide"
           >
-            <Info className="w-4 h-4 text-slate-600" />
+            <Sparkles className="w-4 h-4 text-amber-500" />
             <span>{t.howItWorks}</span>
           </button>
 
           {/* Reset Conversation Button */}
-          <button
-            onClick={handleReset}
-            className="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 transition-all shadow-xs cursor-pointer active:scale-95"
-            title={t.resetConversation}
-            aria-label={t.resetConversation}
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
+          <div className="relative group">
+            <button
+              onClick={handleReset}
+              className="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 transition-all shadow-xs cursor-pointer active:scale-95"
+              title={t.resetConversation}
+              aria-label={t.resetConversation}
+            >
+              <RefreshCw className="w-4 h-4" />
+            </button>
+            <span className="absolute -bottom-8 right-0 whitespace-nowrap bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow-md">
+              {selectedLanguage.code === 'kn' ? 'ಮರುಹೊಂದಿಸಿ (Reset / Change)' : selectedLanguage.code === 'hi' ? 'रीसेट करें (Reset)' : selectedLanguage.code === 'te' ? 'రీసెట్ చేయండి (Reset)' : selectedLanguage.code === 'ta' ? 'மீட்டமைக்க (Reset)' : selectedLanguage.code === 'bn' ? 'রিসেট করুন (Reset)' : 'Reset / Start New Session'}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -839,6 +847,14 @@ export function App() {
           </div>
         )}
       </main>
+
+      {/* Interactive Step-by-Step Guided Tour */}
+      <GuidedTour
+        isOpen={showTourModal}
+        onClose={() => setShowTourModal(false)}
+        t={t}
+        languageCode={selectedLanguage.code}
+      />
 
       {/* How it Works / Instructions Modal */}
       {showHelpModal && (
