@@ -482,16 +482,18 @@ export function App() {
       {/* 2. Top Header & Navbar: Kavach Vaani Logo, subtitle, Track Status, How It Works, Reset */}
       <header className="w-full max-w-6xl flex flex-wrap items-center justify-between py-4 px-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#046A38] flex items-center justify-center text-white shadow-md shadow-emerald-900/10 shrink-0">
-            <Shield className="w-7 h-7 stroke-[2.3]" />
-          </div>
+          <img 
+            src="/kavach-vaani-logo.png" 
+            alt="Kavach Vaani Logo" 
+            className="w-13 h-13 sm:w-14 sm:h-14 object-contain rounded-2xl bg-white p-1 border border-emerald-100 shadow-sm shrink-0"
+          />
           <div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                 {t.appTitle}
               </h1>
               <span className="text-xs font-extrabold px-3 py-0.5 rounded-full bg-emerald-100 text-[#046A38] border border-emerald-300">
-                {selectedLanguage.code === 'kn' ? 'ನಿಮ್ಮ ರಕ್ಷಣೆ, ನಿಮ್ಮ ಧ್ವನಿ' : selectedLanguage.code === 'hi' ? 'आपकी सुरक्षा, आपकी आवाज़' : selectedLanguage.code === 'te' ? 'మీ రక్షణ, మీ స్వరం' : selectedLanguage.code === 'ta' ? 'உங்கள் பாதுகாப்பு, உங்கள் குரல்' : selectedLanguage.code === 'bn' ? 'আপনার সুরক্ষা, আপনার কণ্ঠ' : 'Aapki Suraksha, Aapki Awaaz'}
+                {selectedLanguage.code === 'kn' ? 'ನಿಮ್ಮ ರಕ್ಷಣೆ, ನಿಮ್ಮ ಧ್ವನಿ' : selectedLanguage.code === 'hi' ? 'आपकी सुरक्षा, आपकी आवाज़' : selectedLanguage.code === 'te' ? 'మీ రక్షణ, మీ స్వరం' : selectedLanguage.code === 'ta' ? 'உங்கள் பாதுகாப்பு, உங்கள் குரல்' : selectedLanguage.code === 'bn' ? 'আপনার সুরক্ষা, আপনার কণ্ঠ' : 'Your Voice. Our Support.'}
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -541,10 +543,19 @@ export function App() {
       <main className="w-full max-w-5xl flex flex-col items-center gap-6 px-4 sm:px-6 mt-1">
 
         {/* 3. Hero Welcome Banner Card - Light Mint Green Background with curved waves */}
-        <div className="w-full rounded-3xl bg-gradient-to-b from-[#E8F8F0] via-[#F0FBF5] to-[#E3F6ED] border border-emerald-100 p-8 sm:p-10 text-center relative overflow-hidden shadow-xs">
+        <div className="w-full rounded-3xl bg-gradient-to-b from-[#E8F8F0] via-[#F0FBF5] to-[#E3F6ED] border border-emerald-100 p-8 sm:p-10 text-center relative overflow-hidden shadow-xs flex flex-col items-center">
           {/* Subtle wave accents */}
           <div className="absolute -bottom-8 -left-8 w-64 h-32 bg-emerald-200/40 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-8 -right-8 w-64 h-32 bg-emerald-200/40 rounded-full blur-2xl pointer-events-none" />
+
+          {/* Central Official Logo Emblem */}
+          <div className="mb-4 relative">
+            <img 
+              src="/kavach-vaani-logo.png" 
+              alt="Kavach Vaani Official Logo" 
+              className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md rounded-2xl bg-white/80 p-2 border border-emerald-200/60"
+            />
+          </div>
 
           {/* Pill Badge */}
           <div className="inline-block px-4 py-1 rounded-full bg-emerald-100/90 border border-emerald-300 text-[#046A38] text-[11px] font-black uppercase tracking-wider mb-3">
