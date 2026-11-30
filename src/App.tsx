@@ -11,6 +11,7 @@ import { LiveApplicationCard } from './components/LiveApplicationCard';
 import { DownloadCenter } from './components/DownloadCenter';
 import { ApplicationTracker } from './components/ApplicationTracker';
 import { GuidedTour } from './components/GuidedTour';
+import { AIHelpdeskModal } from './components/AIHelpdeskModal';
 import { FormSubmissionData } from './lib/documentGenerator';
 import { 
   Shield, 
@@ -30,7 +31,8 @@ import {
   Compass,
   FileCheck,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Bot
 } from 'lucide-react';
 
 export function App() {
@@ -75,6 +77,7 @@ export function App() {
   const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false);
   const [showTourModal, setShowTourModal] = useState<boolean>(false);
+  const [showHelpdeskModal, setShowHelpdeskModal] = useState<boolean>(false);
   const [geminiKey, setGeminiKey] = useState<string>('');
   const [keySaved, setKeySaved] = useState<boolean>(false);
 
@@ -452,10 +455,17 @@ export function App() {
         <div className="flex items-center gap-2">
           <span>{selectedLanguage.code === 'hi' ? 'आवासन और शहरी कार्य मंत्रालय (MoHUA)' : selectedLanguage.code === 'kn' ? 'ವಸತಿ ಮತ್ತು ನಗರ ವ್ಯವಹಾರಗಳ ಸಚಿವಾಲಯ (MoHUA)' : selectedLanguage.code === 'te' ? 'గృహనిర్మాణ మరియు పట్టణ వ్యవహారాల మంత్రిత్వ శాఖ (MoHUA)' : selectedLanguage.code === 'ta' ? 'வீட்டுவசதி மற்றும் நகர்ப்புற விவகாரங்கள் அமைச்சகம் (MoHUA)' : selectedLanguage.code === 'bn' ? 'গৃহায়ণ ও নগর বিষয়ক মন্ত্রক (MoHUA)' : 'Ministry of Housing & Urban Affairs (MoHUA)'}</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-white/90">
-          <span>{t.appTitle}</span>
-          <span className="text-white/60">|</span>
-          <span>Kavach Vaani</span>
+        <div className="flex items-center gap-2 text-xs">
+          <span className="text-white/90 font-bold">{t.appTitle}</span>
+          <span className="text-white/40">|</span>
+          <button
+            onClick={() => setShowHelpdeskModal(true)}
+            className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-all cursor-pointer font-bold border border-white/20 active:scale-95"
+            title="Open AI Helpdesk"
+          >
+            <Bot className="w-3.5 h-3.5 text-amber-300" />
+            <span>{selectedLanguage.code === 'kn' ? 'AI ಸಹಾಯವಾಣಿ (Helpdesk)' : selectedLanguage.code === 'hi' ? 'AI सहायता (Helpdesk)' : selectedLanguage.code === 'te' ? 'AI హెల్ప్‌డెస్క్ (Helpdesk)' : selectedLanguage.code === 'ta' ? 'AI உதவி (Helpdesk)' : selectedLanguage.code === 'bn' ? 'AI হেল্পডেস্ক (Helpdesk)' : 'AI Citizen Helpdesk'}</span>
+          </button>
         </div>
       </div>
 
@@ -878,6 +888,29 @@ export function App() {
         onClose={() => setShowTourModal(false)}
         t={t}
         languageCode={selectedLanguage.code}
+      />
+
+      {/* 24/7 AI Citizen Helpdesk Modal */}
+      <AIHelpdeskModal
+        isOpen={showHelpdeskModal}
+        onClose={() => setShowHelpdeskModal(false)}
+        languageCode={selectedLanguage.code}
+        t={t}
+        onSelectAction={(actionType) => {
+          if (actionType === 'loan_help') {
+            handleQuickDemoTrigger('street-vendor');
+          } else if (actionType === 'eviction_help') {
+            const currentScheme = SCHEMES_DATABASE[0];
+            setMatchedScheme(currentScheme);
+            setStage('RIGHTS_CARD');
+            const audioText = currentScheme.legalRightsAudioText[selectedLanguage.code] || currentScheme.legalRightsAudioText['en'];
+            speakResponse(audioText, 'rights_card');
+          } else if (actionType === 'offline_audio') {
+            finalizeApplication();
+          } else if (actionType === 'reset_all') {
+            handleReset();
+          }
+        }}
       />
 
       {/* How it Works / Instructions Modal */}
