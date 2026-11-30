@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Search, CheckCircle2, Clock, AlertCircle, FileText, Download, Building2, UserCheck, Shield } from 'lucide-react';
 import { generateApplicationPDF } from '../lib/documentGenerator';
-import { LocaleStructure } from '../locales';
+import { LocaleTranslations } from '../locales';
+import { SCHEMES_DATABASE } from '../lib/schemeRules';
 
 interface ApplicationTrackerProps {
-  t: LocaleStructure;
+  t: LocaleTranslations;
   initialApplicationId?: string;
   languageCode: string;
 }
@@ -67,26 +68,9 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
   };
 
   const handleDownloadSlip = () => {
+    const svanidhiScheme = SCHEMES_DATABASE[0];
     generateApplicationPDF({
-      scheme: {
-        id: 'pm-svanidhi',
-        name: 'PM SVANidhi',
-        nameNative: { kn: 'ಪಿಎಂ ಸ್ವನಿಧಿ', hi: 'पीएम स्वनिधि', ta: 'பிஎம் ஸ்வநிதி', bn: 'পিএম স্বনিধি', en: 'PM SVANidhi' },
-        category: 'street-vendor',
-        benefitAmountSummary: 'Up to ₹15,000 (1st) ➔ ₹25,000 (2nd) ➔ ₹50,000 (3rd)',
-        benefitAmount: 'Working capital loan up to ₹15,000 (1st), ₹25,000 (2nd), ₹50,000 (3rd)',
-        benefitDescription: 'Collateral-free working capital loan in 3 tranches with 7% p.a. interest subsidy.',
-        criteriaSummary: 'Urban street vendors vending on or before eligible survey dates.',
-        requiredDocuments: [{ name: 'Certificate of Vending (CoV) or Letter of Recommendation (LoR)', description: 'Issued by local ULB / TVC', mandatory: true }],
-        officialPortalUrl: 'https://pmsvanidhi.mohua.gov.in',
-        administeringAuthority: 'Ministry of Housing and Urban Affairs (MoHUA)',
-        localAuthority: { agencyName: 'Urban Local Body (Municipal Corporation / Municipality) / TVC', localAuthorityNative: {} },
-        grievanceHelpline: '1800-11-1979 / Contact Local ULB',
-        protectionAct: 'The Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014 (Section 18(3))',
-        sourceReferences: { authority: 'MoHUA', publicationDate: '19 January 2026' },
-        legalRightsAudioText: {},
-        legalRightsSummary: 'Statutory 30-day notice prior to relocation under Street Vendors Act 2014.'
-      },
+      scheme: svanidhiScheme,
       fullName: 'Ramesh Kumar',
       phone: '9876543210',
       aadhaarLast4: '4589',
@@ -94,40 +78,41 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
       occupation: 'Street Vendor (Tea Stall)',
       bankAccountLast4: '1234',
       upiId: 'ramesh@upi',
-      appliedDate: sampleStatusData.submissionDate,
-      applicationId: sampleStatusData.applicationId,
-      isSimulation: true
-    });
+      appliedDate: new Date().toLocaleDateString('en-IN'),
+      applicationId: searchQuery || initialApplicationId,
+      isSimulation: true,
+      languageCode: languageCode
+    }, 'application_summary');
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl backdrop-blur-xl">
+    <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-2xl">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-orange-500/20 text-orange-400">
+      <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2.5 rounded-xl bg-emerald-50 text-[#046A38] border border-emerald-200">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-sm text-white">Live Application Tracker & Portal Status</h3>
-            <p className="text-[11px] text-slate-400">Track your government application & ULB verification status</p>
+            <h3 className="font-black text-sm sm:text-base text-slate-900">Live Application Tracker & Portal Status</h3>
+            <p className="text-[11px] text-slate-500">Track your municipal verification & lending bank status</p>
           </div>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+        <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
           <button
             onClick={() => setActiveTab('status')}
-            className={`px-3 py-1 rounded-lg font-semibold transition-all ${
-              activeTab === 'status' ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'
+            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              activeTab === 'status' ? 'bg-[#046A38] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Track Status
           </button>
           <button
             onClick={() => setActiveTab('portal_info')}
-            className={`px-3 py-1 rounded-lg font-semibold transition-all ${
-              activeTab === 'portal_info' ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'
+            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              activeTab === 'portal_info' ? 'bg-[#046A38] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Govt Portals
@@ -145,13 +130,13 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Enter Application ID (e.g., KV-KN-123456)"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#046A38] focus:ring-1 focus:ring-[#046A38]"
               />
             </div>
             <button
               type="submit"
               disabled={isSearching}
-              className="px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 transition-all"
+              className="px-4 py-2.5 bg-[#046A38] hover:bg-[#03542c] rounded-xl text-xs font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>{isSearching ? 'Checking...' : 'Check'}</span>
@@ -159,15 +144,15 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
           </form>
 
           {/* Status Result Card */}
-          <div className="bg-slate-950 rounded-2xl border border-slate-800 p-4 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Application ID</span>
-                <span className="font-mono font-bold text-sm text-orange-400">#{sampleStatusData.applicationId}</span>
+                <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-bold">Application ID</span>
+                <span className="font-mono font-black text-sm text-[#046A38]">#{sampleStatusData.applicationId}</span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Assigned Authority</span>
-                <span className="text-xs font-medium text-slate-200">{sampleStatusData.ulbName}</span>
+                <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-bold">Assigned Authority</span>
+                <span className="text-xs font-semibold text-slate-700">{sampleStatusData.ulbName}</span>
               </div>
             </div>
 
@@ -177,39 +162,39 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
                 <div key={step.id} className="flex items-start gap-3">
                   <div className="pt-0.5">
                     {step.status === 'COMPLETED' ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     ) : step.status === 'IN_PROGRESS' ? (
-                      <Clock className="w-4 h-4 text-amber-400 animate-pulse" />
+                      <Clock className="w-4 h-4 text-amber-500 animate-pulse" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-slate-700 bg-slate-900 flex items-center justify-center text-[9px] text-slate-500">
+                      <div className="w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center text-[9px] text-slate-500 font-bold">
                         {idx + 1}
                       </div>
                     )}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs font-semibold ${step.status === 'COMPLETED' ? 'text-emerald-300' : step.status === 'IN_PROGRESS' ? 'text-amber-300' : 'text-slate-400'}`}>
+                      <span className={`text-xs font-bold ${step.status === 'COMPLETED' ? 'text-emerald-700' : step.status === 'IN_PROGRESS' ? 'text-amber-700' : 'text-slate-600'}`}>
                         {step.title}
                       </span>
-                      <span className="text-[10px] text-slate-500">{step.date}</span>
+                      <span className="text-[10px] text-slate-500 font-medium">{step.date}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed mt-0.5">{step.desc}</p>
+                    <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{step.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Download Application Slip CTA */}
-            <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] text-slate-600 flex items-center gap-1.5 font-medium">
+                <Shield className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Legally-compliant simulation receipt</span>
               </span>
               <button
                 onClick={handleDownloadSlip}
-                className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-semibold flex items-center gap-1.5 transition-all"
+                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-800 font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
               >
-                <Download className="w-3.5 h-3.5 text-orange-400" />
+                <Download className="w-3.5 h-3.5 text-[#046A38]" />
                 <span>Download Applied Form Slip</span>
               </button>
             </div>
@@ -218,54 +203,54 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
       ) : (
         /* Official Portal Directory */
         <div className="space-y-3">
-          <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-bold text-orange-300">PM SVANidhi Portal (MoHUA)</span>
+              <span className="text-xs font-bold text-slate-900">PM SVANidhi Portal (MoHUA)</span>
               <a
                 href="https://pmsvanidhi.mohua.gov.in"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[10px] text-blue-400 underline hover:text-blue-300"
+                className="text-[10px] text-blue-600 font-bold underline hover:text-blue-800"
               >
                 pmsvanidhi.mohua.gov.in ↗
               </a>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-600">
               Check loan sanction status, track town vending committee survey entry, and verify 7% interest subsidy DBT credit.
             </p>
           </div>
 
-          <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-bold text-emerald-300">PM-JAY Ayushman Bharat (NHA)</span>
+              <span className="text-xs font-bold text-slate-900">PM-JAY Ayushman Bharat (NHA)</span>
               <a
                 href="https://beneficiary.nha.gov.in"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[10px] text-blue-400 underline hover:text-blue-300"
+                className="text-[10px] text-blue-600 font-bold underline hover:text-blue-800"
               >
                 beneficiary.nha.gov.in ↗
               </a>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-600">
               Download your Ayushman Golden Card and search empanelled hospitals for cashless secondary & tertiary hospital treatment up to ₹5 Lakhs.
             </p>
           </div>
 
-          <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-bold text-amber-300">National e-Shram Portal</span>
+              <span className="text-xs font-bold text-slate-900">National e-Shram Portal</span>
               <a
                 href="https://eshram.gov.in"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[10px] text-blue-400 underline hover:text-blue-300"
+                className="text-[10px] text-blue-600 font-bold underline hover:text-blue-800"
               >
                 eshram.gov.in ↗
               </a>
             </div>
-            <p className="text-[11px] text-slate-400">
-              Update UAN details, verify unorganized worker category, and link family welfare social security benefits.
+            <p className="text-[11px] text-slate-600">
+              National database of unorganized workers offering universal 12-digit UAN and direct link to social security pensions.
             </p>
           </div>
         </div>

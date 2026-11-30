@@ -9,6 +9,7 @@ import { SchemeCard } from './components/SchemeCard';
 import { AudioRightsCard } from './components/AudioRightsCard';
 import { LiveApplicationCard } from './components/LiveApplicationCard';
 import { DownloadCenter } from './components/DownloadCenter';
+import { ApplicationTracker } from './components/ApplicationTracker';
 import { FormSubmissionData } from './lib/documentGenerator';
 import { 
   Shield, 
@@ -890,31 +891,18 @@ export function App() {
       {/* Optional Track Status Modal */}
       {showStatusModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-xl">
-            <div className="flex items-center gap-2.5 mb-3.5">
-              <span className="p-2 rounded-xl bg-emerald-100 text-[#046A38]">
-                <Radio className="w-5 h-5" />
-              </span>
-              <div>
-                <h3 className="text-base font-black text-slate-900">Application Tracking</h3>
-                <p className="text-xs text-slate-500">Live Status & Verification</p>
-              </div>
-            </div>
-            <p className="text-xs text-slate-600 mb-4 leading-relaxed">
-              {applicationId ? (
-                <>Your current Application ID is <strong className="text-[#046A38] font-mono">{applicationId}</strong>. Status: <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Active Verification</span></>
-              ) : (
-                <>No application filed in this session yet. Tap the microphone and complete the voice interview to generate your trackable Application ID and legal protection slip.</>
-              )}
-            </p>
-            <div className="flex items-center justify-end">
-              <button
-                onClick={() => setShowStatusModal(false)}
-                className="px-5 py-2.5 rounded-xl bg-[#046A38] hover:bg-[#03542c] text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
-              >
-                Close
-              </button>
-            </div>
+          <div className="max-w-2xl w-full relative">
+            <button
+              onClick={() => setShowStatusModal(false)}
+              className="absolute -top-3 -right-3 z-10 w-8 h-8 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center hover:bg-slate-800 shadow-md cursor-pointer"
+            >
+              ✕
+            </button>
+            <ApplicationTracker
+              t={t}
+              initialApplicationId={applicationId || 'KV-KN-782914'}
+              languageCode={selectedLanguage.code}
+            />
           </div>
         </div>
       )}

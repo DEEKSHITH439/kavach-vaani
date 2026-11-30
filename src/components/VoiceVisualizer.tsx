@@ -79,14 +79,15 @@ export const VoiceVisualizer: React.FC<VoiceVisualizerProps> = ({
 
       {/* Visual rhythmic soundwave bars (active when listening or speaking) */}
       {(isListening || isSpeaking) && (
-        <div className="h-8 flex items-center justify-center gap-1.5 mt-4 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 shadow-2xs">
-          {[30, 65, 95, 50, 100, 75, 85, 40, 90, 35, 70, 45].map((h, i) => (
+        <div className="h-9 flex items-center justify-center gap-1.5 mt-4 px-5 py-1.5 rounded-full bg-red-50/90 border border-red-200/90 shadow-xs">
+          {[25, 60, 95, 45, 100, 75, 90, 40, 85, 30, 70, 50, 90, 35].map((h, i) => (
             <div
               key={i}
-              className="w-1 rounded-full bg-[#DC2626] transition-all duration-150"
+              className="w-1 rounded-full bg-[#DC2626] animate-pulse"
               style={{
-                height: `${Math.max(20, h * 0.85)}%`,
-                animationDuration: `${0.5 + (i * 0.08)}s`
+                height: `${Math.max(22, h * 0.9)}%`,
+                animationDelay: `${(i % 5) * 120}ms`,
+                animationDuration: isSpeaking ? '0.6s' : '0.8s'
               }}
             />
           ))}
