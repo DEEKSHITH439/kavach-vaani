@@ -796,6 +796,14 @@ export function App() {
               }}
               currentStep={interviewStep}
               t={t}
+              languageCode={selectedLanguage.code}
+              onUpdateField={(fieldKey: string, newValue: string) => {
+                setFormData(prev => ({
+                  ...prev,
+                  [fieldKey]: newValue
+                }));
+              }}
+              onSetStep={(newStep: number) => setInterviewStep(newStep)}
             />
 
             {stage === 'CONFIRMATION' && (
