@@ -25,32 +25,32 @@ export const VoiceVisualizer: React.FC<VoiceVisualizerProps> = ({
   const speakText = labels?.speaking || 'SPEAKING';
 
   return (
-    <div className="flex flex-col items-center justify-center my-3 sm:my-5">
+    <div className="flex flex-col items-center justify-center my-2 sm:my-3">
       <div className="relative flex items-center justify-center">
-        {/* Soft, clean neutral/red ambient backdrop glow (removed Indian flag background as requested) */}
+        {/* Soft, clean neutral/red ambient backdrop glow constrained so it never covers surrounding text */}
         <div
-          className={`absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full transition-all duration-500 pointer-events-none ${
+          className={`absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full transition-all duration-500 pointer-events-none ${
             isSpeaking
-              ? 'bg-red-200/60 scale-110 animate-pulse'
+              ? 'bg-red-200/50 scale-105 animate-pulse'
               : isListening
-              ? 'bg-red-100/70 scale-105 animate-pulse'
-              : 'bg-red-50/80'
+              ? 'bg-red-100/60 scale-105 animate-pulse'
+              : 'bg-transparent'
           }`}
         />
 
         {/* Dynamic ripple rings when listening */}
         {isListening && (
           <>
-            <div className="absolute w-56 h-56 rounded-full border-2 border-red-400/40 animate-ping pointer-events-none" />
-            <div className="absolute w-48 h-48 rounded-full border border-red-500/30 animate-pulse pointer-events-none" />
+            <div className="absolute w-44 h-44 rounded-full border-2 border-red-400/30 animate-ping pointer-events-none" />
+            <div className="absolute w-38 h-38 rounded-full border border-red-500/25 animate-pulse pointer-events-none" />
           </>
         )}
 
         {/* Pulsing rings when assistant is speaking */}
         {isSpeaking && (
           <>
-            <div className="absolute w-60 h-60 rounded-full border-2 border-red-500/40 animate-ping pointer-events-none" />
-            <div className="absolute w-50 h-50 rounded-full border border-red-400/50 animate-pulse pointer-events-none" />
+            <div className="absolute w-44 h-44 rounded-full border-2 border-red-500/30 animate-ping pointer-events-none" />
+            <div className="absolute w-38 h-38 rounded-full border border-red-400/35 animate-pulse pointer-events-none" />
           </>
         )}
 

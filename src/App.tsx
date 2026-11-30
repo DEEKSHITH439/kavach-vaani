@@ -12,6 +12,7 @@ import { DownloadCenter } from './components/DownloadCenter';
 import { ApplicationTracker } from './components/ApplicationTracker';
 import { GuidedTour } from './components/GuidedTour';
 import { AIHelpdeskModal } from './components/AIHelpdeskModal';
+import { VendorRightsModal } from './components/VendorRightsModal';
 import { FormSubmissionData } from './lib/documentGenerator';
 import { 
   Shield, 
@@ -22,17 +23,18 @@ import {
   HelpCircle, 
   Radio, 
   Lock, 
-  Sparkles,
-  ArrowRight,
-  Info,
-  CheckCircle2,
-  HeartHandshake,
-  Landmark,
-  Compass,
-  FileCheck,
-  ChevronDown,
-  ChevronUp,
-  Bot
+  Sparkles, 
+  ArrowRight, 
+  Info, 
+  CheckCircle2, 
+  HeartHandshake, 
+  Landmark, 
+  Compass, 
+  FileCheck, 
+  ChevronDown, 
+  ChevronUp, 
+  Bot,
+  Scale
 } from 'lucide-react';
 
 export function App() {
@@ -78,6 +80,7 @@ export function App() {
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false);
   const [showTourModal, setShowTourModal] = useState<boolean>(false);
   const [showHelpdeskModal, setShowHelpdeskModal] = useState<boolean>(false);
+  const [showRightsModal, setShowRightsModal] = useState<boolean>(false);
   const [geminiKey, setGeminiKey] = useState<string>('');
   const [keySaved, setKeySaved] = useState<boolean>(false);
 
@@ -453,10 +456,17 @@ export function App() {
       {/* 1. Top MoHUA Bar (Dark Green Bar across top full width) */}
       <div className="w-full bg-[#046A38] text-white py-2 px-4 sm:px-8 flex items-center justify-between text-xs font-semibold shadow-xs">
         <div className="flex items-center gap-2">
-          <span>{selectedLanguage.code === 'hi' ? 'आवासन और शहरी कार्य मंत्रालय (MoHUA)' : selectedLanguage.code === 'kn' ? 'ವಸತಿ ಮತ್ತು ನಗರ ವ್ಯವಹಾರಗಳ ಸಚಿವಾಲಯ (MoHUA)' : selectedLanguage.code === 'te' ? 'గృహనిర్మాణ మరియు పట్టణ వ్యవహారాల మంత్రిత్వ శాఖ (MoHUA)' : selectedLanguage.code === 'ta' ? 'வீட்டுவசதி மற்றும் நகர்ப்புற விவகாரங்கள் அமைச்சகம் (MoHUA)' : selectedLanguage.code === 'bn' ? 'গৃহায়ণ ও নগর বিষয়ক মন্ত্রক (MoHUA)' : 'Ministry of Housing & Urban Affairs (MoHUA)'}</span>
+          <span>{selectedLanguage.code === 'hi' ? 'पीएम स्वनिधि | आवासन और शहरी कार्य मंत्रालय (MoHUA)' : selectedLanguage.code === 'kn' ? 'ಪಿಎಂ ಸ್ವನಿಧಿ ಯೋಜನೆ | ವಸತಿ ಮತ್ತು ನಗರ ವ್ಯವಹಾರಗಳ ಸಚಿವಾಲಯ (MoHUA)' : selectedLanguage.code === 'te' ? 'పీఎం స్వనిధి పథకం | పట్టణ వ్యవహారాల మంత్రిత్వ శాఖ (MoHUA)' : selectedLanguage.code === 'ta' ? 'பிஎம் ஸ்வநிதி திட்டம் | வீட்டுவசதி அமைச்சகம் (MoHUA)' : selectedLanguage.code === 'bn' ? 'পিএম স্বনিধি প্রকল্প | গৃহায়ণ ও নগর বিষয়ক মন্ত্রক (MoHUA)' : 'PM SVANidhi Scheme | Ministry of Housing & Urban Affairs (MoHUA)'}</span>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-white/90 font-bold">{t.appTitle}</span>
+          <button
+            onClick={() => setShowRightsModal(true)}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-all cursor-pointer font-bold border border-white/20 active:scale-95 shadow-2xs"
+            title="Know Your Statutory Legal Rights"
+          >
+            <Scale className="w-3.5 h-3.5 text-amber-300" />
+            <span>{selectedLanguage.code === 'kn' ? 'ನಿಮ್ಮ ಹಕ್ಕುಗಳು (Your Rights)' : selectedLanguage.code === 'hi' ? 'आपके कानूनी अधिकार (Your Rights)' : selectedLanguage.code === 'te' ? 'మీ హక్కులు (Your Rights)' : selectedLanguage.code === 'ta' ? 'உங்கள் உரிமைகள் (Your Rights)' : selectedLanguage.code === 'bn' ? 'আপনার অধিকার (Your Rights)' : 'Your Rights'}</span>
+          </button>
           <span className="text-white/40">|</span>
           <button
             onClick={() => setShowHelpdeskModal(true)}
@@ -610,7 +620,7 @@ export function App() {
         </div>
 
         {/* 7 & 8. Centered Microphone & Supporting Text */}
-        <div className="w-full flex flex-col items-center justify-center py-1">
+        <div className="w-full flex flex-col items-center justify-center py-2">
           <VoiceVisualizer
             isListening={isListening}
             isSpeaking={isSpeaking || playbackState.isPlaying}
@@ -622,12 +632,12 @@ export function App() {
               speaking: t.voiceEngine.speaking
             }}
           />
-          <p className="text-xs sm:text-sm text-slate-700 text-center font-medium mt-1">
+          <p className="text-xs sm:text-sm text-slate-700 text-center font-semibold mt-3 sm:mt-4 z-10 relative">
             {t.voiceEngine.tapMicToSpeak}
           </p>
 
           {/* Transcript / speech prompt pill matching reference */}
-          <div className="mt-3.5 w-full max-w-xl py-2 px-5 rounded-full bg-[#EBF7F0] border border-emerald-200/80 flex items-center justify-center gap-2 text-xs shadow-2xs">
+          <div className="mt-4 w-full max-w-xl py-2 px-5 rounded-full bg-[#EBF7F0] border border-emerald-200/80 flex items-center justify-center gap-2 text-xs shadow-2xs z-10 relative">
             <span className="flex items-center gap-1 text-[#046A38] font-black">
               <span className="flex items-center gap-0.5">
                 <span className="w-0.5 h-3 bg-[#046A38] rounded-full"></span>
@@ -911,6 +921,14 @@ export function App() {
             handleReset();
           }
         }}
+      />
+
+      {/* Street Vendors Statutory Rights Modal */}
+      <VendorRightsModal
+        isOpen={showRightsModal}
+        onClose={() => setShowRightsModal(false)}
+        languageCode={selectedLanguage.code}
+        t={t}
       />
 
       {/* How it Works / Instructions Modal */}
